@@ -255,6 +255,8 @@
   color: #111;
   font-family: inherit;
   list-style: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .who-am-i-faq-button::-webkit-details-marker {
