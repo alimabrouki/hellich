@@ -1,5 +1,3 @@
-import { useCallback, type CSSProperties } from 'react'
-
 type FaqItem = {
   question: string
   answer: string
@@ -8,38 +6,16 @@ type FaqItem = {
 type WhoAmIFaqItemProps = {
   index: number
   faq: FaqItem
-  isVisible: boolean
   numberLabel: string
-  revealDelayMs: number
-  onSetRef: (index: number, element: HTMLDetailsElement | null) => void
 }
 
 function WhoAmIFaqItem ({
   index,
   faq,
-  isVisible,
-  numberLabel,
-  revealDelayMs,
-  onSetRef
+  numberLabel
 }: WhoAmIFaqItemProps) {
-  const handleRef = useCallback(
-    (element: HTMLDetailsElement | null) => {
-      onSetRef(index, element)
-    },
-    [index, onSetRef]
-  )
-
-  const revealStyle = {
-    '--reveal-delay': `${index * revealDelayMs}ms`
-  } as CSSProperties
-
   return (
-    <details
-      className={`who-am-i-faq ${isVisible ? 'who-am-i-faq--visible' : ''}`}
-      style={revealStyle}
-      data-faq-index={index}
-      ref={handleRef}
-    >
+    <details className='who-am-i-faq'>
       <summary className='who-am-i-faq-button'>
         <span className='who-am-i-faq-text'>
           <span className='who-am-i-faq-number'>{numberLabel}</span>

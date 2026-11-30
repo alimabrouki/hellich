@@ -238,18 +238,6 @@
   border: 1px solid rgba(3, 19, 43, 0.08);
   box-shadow: 0 16px 34px rgba(3, 19, 43, 0.08);
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(12px) scale(0.98);
-  transition:
-    opacity 1s ease,
-    transform 2s ease;
-  transition-delay: var(--reveal-delay, 0ms);
-  will-change: transform, opacity;
-}
-
-.who-am-i-faq--visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
 }
 
 .who-am-i-faq-button {
@@ -330,20 +318,7 @@
 }
 
 .who-am-i-faq-panel {
-  max-height: 0;
-  overflow: hidden;
   padding: 0 20px;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition:
-    max-height 0.3s ease,
-    opacity 0.3s ease,
-    transform 0.3s ease;
-  will-change: max-height, opacity, transform;
-}
-
-.who-am-i-faq > .who-am-i-faq-panel {
-  display: block;
 }
 
 .who-am-i-faq-answer {
@@ -353,12 +328,6 @@
   font-size: 0.98rem;
   line-height: 1.7;
   white-space: pre-line;
-}
-
-.who-am-i-faq[open] .who-am-i-faq-panel {
-  opacity: 1;
-  transform: translateY(0);
-  max-height: 640px;
 }
 
 .who-am-i-faq[open] .who-am-i-faq-icon {

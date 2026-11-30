@@ -1,10 +1,9 @@
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import WhoAmIFaqItem from "./WhoAmIFaqItem";
 
 const faqTitle = "عندك أسألة ؟";
 const faqTitleWords = faqTitle.split(/\s+/);
 const wordDelayMs = 45;
-const faqRevealStepMs = 90;
 
 const arabicDigits = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 const toArabicNumber = (value: number) =>
@@ -60,17 +59,6 @@ const faqNumberLabels = faqs.map(
 function WhoAmIFaqs() {
   const faqTitleRef = useRef<HTMLHeadingElement | null>(null);
   const [faqTitleVisible, setFaqTitleVisible] = useState(false);
-  const [faqItemsVisible, setFaqItemsVisible] = useState<boolean[]>(() =>
-    faqs.map(() => false),
-  );
-  const faqItemRefs = useRef<(HTMLDetailsElement | null)[]>([]);
-
-  const handleFaqItemRef = useCallback(
-    (index: number, element: HTMLDetailsElement | null) => {
-      faqItemRefs.current[index] = element;
-    },
-    [],
-  );
 
   useEffect(() => {
     const title = faqTitleRef.current;
@@ -96,60 +84,6 @@ function WhoAmIFaqs() {
       if (rect.top < triggerPoint) {
         setFaqTitleVisible(true);
       }
-    };
-
-    const win = window as Window;
-    onScroll();
-    win.addEventListener("scroll", onScroll, { passive: true });
-    win.addEventListener("resize", onScroll);
-    return () => {
-      win.removeEventListener("scroll", onScroll);
-      win.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    const items = faqItemRefs.current.filter(
-      (item): item is HTMLDetailsElement => Boolean(item),
-    );
-    if (!items.length) return;
-
-    const reveal = (target: HTMLElement) => {
-      const index = Number(target.dataset.faqIndex);
-      if (Number.isNaN(index)) return;
-      setFaqItemsVisible((current) => {
-        if (current[index]) return current;
-        const next = [...current];
-        next[index] = true;
-        return next;
-      });
-    };
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            reveal(entry.target as HTMLElement);
-            observer.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.15, rootMargin: "30% 0px 0px 0px" },
-      );
-
-      items.forEach((item) => observer.observe(item));
-      return () => observer.disconnect();
-    }
-
-    const onScroll = () => {
-      const vh = window.innerHeight;
-      const triggerPoint = vh * 0.7;
-      items.forEach((item) => {
-        const rect = item.getBoundingClientRect();
-        if (rect.top < triggerPoint) {
-          reveal(item);
-        }
-      });
     };
 
     const win = window as Window;
@@ -201,10 +135,7 @@ function WhoAmIFaqs() {
             key={`${faq.question}-${index}`}
             index={index}
             faq={faq}
-            isVisible={faqItemsVisible[index]}
             numberLabel={faqNumberLabels[index]}
-            revealDelayMs={faqRevealStepMs}
-            onSetRef={handleFaqItemRef}
           />
         ))}
       </div>
